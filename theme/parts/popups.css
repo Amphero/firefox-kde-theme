@@ -3,7 +3,7 @@
 @namespace xul "http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul";
 
 /* Firefox sets these on the popups, so they are overridden there */
-:root, panel, menupopup {
+:root, panel:not(.autoscroller), menupopup {
 	--panel-background-color: var(--kde-menu-bg) !important;
 	--panel-text-color: var(--kde-menu-fg) !important;
 	--panel-border-color: var(--kde-menu-border) !important;
@@ -43,12 +43,13 @@
 }
 
 /* Popup surface */
-menupopup, panel {
+/* Not the round middle click autoscroll indicator */
+menupopup, panel:not(.autoscroller) {
 	--panel-box-shadow-margin: 6px !important;
 	color: var(--kde-menu-fg) !important;
 }
 menupopup::part(content),
-panel::part(content) {
+panel:not(.autoscroller)::part(content) {
 	background: var(--kde-menu-bg) !important;
 	border: 1px solid var(--kde-menu-border) !important;
 	border-radius: var(--kde-radius) !important;
