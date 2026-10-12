@@ -303,9 +303,28 @@
 		}
 	}
 
+	/* Split view pair: a piece of the strip like pinned tabs and groups,
+	 * without Firefox's tint and the shorter tabs inside */
 	tab-split-view-wrapper {
-		margin-block: 0 !important;
+		--split-view-tab-height: var(--kde-tab-height) !important;
+		background-color: var(--kde-tab-inactive-bg) !important;
+		border-radius: var(--kde-radius) var(--kde-radius) 0 0 !important;
+		margin: 0 2px !important;
 		padding: 0 !important;
+
+		.tabbrowser-tab {
+			padding-inline: 0 !important;
+
+			> .tab-stack > .tab-background {
+				margin: 0 !important;
+			}
+		}
+		> .tabbrowser-tab:first-child > .tab-stack > .tab-background:not([selected]) {
+			border-start-start-radius: var(--kde-radius) !important;
+		}
+		> .tabbrowser-tab:last-child > .tab-stack > .tab-background:not([selected]) {
+			border-start-end-radius: var(--kde-radius) !important;
+		}
 	}
 }
 

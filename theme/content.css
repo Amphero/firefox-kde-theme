@@ -208,6 +208,17 @@
 	}
 }
 
+/* Split view tab picker: window color instead of Firefox's gradient */
+@-moz-document url-prefix("about:opentabs") {
+	:root,
+	.sticky-header {
+		background: var(--kde-window-bg) !important;
+	}
+	moz-card {
+		--card-border-radius: var(--kde-radius) !important;
+	}
+}
+
 @-moz-document url("about:privatebrowsing") {
 	html.private {
 		/* Firefox keeps this page dark, here it follows the system */
