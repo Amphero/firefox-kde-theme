@@ -1,167 +1,122 @@
 #!/usr/bin/env bash
+# Installs the Firefox KDE theme into Firefox profiles.
+#
+#   install.sh              every profile in the known Firefox folders
+#   install.sh -f <folder>  only the profiles in this Firefox folder
+#   install.sh -p <name>    only this profile (folder name, e.g. abcd1234.default-release)
 
-THEMEDIRECTORY=$(cd "$(dirname $0)" && cd .. && pwd)
-FIREFOXFOLDER="${XDG_CONFIG_HOME:-$HOME/.config}/mozilla/firefox"
-PROFILENAME=""
-THEME_FOLDER="firefox-kde-theme"
+set -u
 
+theme_dir=$(cd "$(dirname "$0")/.." && pwd)
+theme_folder="firefox-kde-theme"
+firefox_folder=""
+profile_name=""
 
-# Get options.
-while getopts 'f:p:' flag; do
-	case "${flag}" in
-	f) FIREFOXFOLDER="${OPTARG}" ;;
-	p) PROFILENAME="${OPTARG}" ;;
-	*)
-		echo "Firefox KDE Theme Install Script:"
-		echo "  -f <firefox_folder_path>. Set custom Firefox folder path."
-		echo "  -p <profile_name>. Set custom profile name."
-		echo "  -h to show this message."
-		exit 0
-		;;
+usage() {
+	sed -n '2,6p' "$0" | sed 's/^# \{0,1\}//'
+}
+
+while getopts 'f:p:h' flag; do
+	case "$flag" in
+	f) firefox_folder="$OPTARG" ;;
+	p) profile_name="$OPTARG" ;;
+	*) usage; exit 0 ;;
 	esac
 done
 
-# A wrapper around the `sed` command to handle platform-specific differences.
-#
-# sed in BSD platforms need this extra argument when using '-i' to specify no backup file.
-function _sed(){
-  if [[ "$OSTYPE" == *"linux"* ]] || [[ "$OSTYPE" == *msys* ]]; then
-    sed "$@"
-    return $?
-  fi
+config_home="${XDG_CONFIG_HOME:-$HOME/.config}"
+known_folders=(
+	"$HOME/.mozilla/firefox"
+	"$config_home/mozilla/firefox"
+	"$HOME/.var/app/org.mozilla.firefox/config/mozilla/firefox"
+	"$HOME/.var/app/org.mozilla.firefox/.mozilla/firefox"
+	"$HOME/snap/firefox/common/.mozilla/firefox"
+	"$HOME/.librewolf"
+	"$config_home/librewolf/librewolf"
+	"$HOME/.var/app/io.gitlab.librewolf-community/.librewolf"
+	"$HOME/.floorp"
+	"$HOME/.var/app/one.ablaze.floorp/.floorp"
+	"$HOME/.var/app/net.waterfox.waterfox/.waterfox"
+)
 
-  if [[ "$1" == "-i" ]]; then
-    shift 1
-    sed -i '' "$@"
-    return $?
-  fi
+# Theme version from the git tag, empty for a plain copy
+version=$(git -C "$theme_dir" describe --tags 2>/dev/null || true)
 
-  sed "$@"
+# Prints "IsRelative<TAB>Path" for every profile in a profiles.ini
+profiles_in() {
+	awk -F= '
+		/^\[/ { if (path != "") print rel "\t" path; path = ""; rel = 1 }
+		$1 == "Path" { path = substr($0, 6) }
+		$1 == "IsRelative" { rel = $2 }
+		END { if (path != "") print rel "\t" path }
+	' "$1"
 }
 
-function saveProfile(){
-	local PROFILE_PATH="$1"
-
-	cd "$FIREFOXFOLDER/$PROFILE_PATH" || { echo "FAIL, Firefox profile path was not found."; exit 1; }
-	# Create a chrome directory if it doesn't exist.
-	mkdir -p chrome
-	cd chrome || { echo "FAIL, couldn't create chrome dir in $PWD, please check if there's something else named 'chrome'."; exit 1; }
-
-	# Copy the theme inside (without the git data)
-	echo "Copying theme in $PWD" >&2
-	[ -e "./$THEME_FOLDER" ] || mkdir "$THEME_FOLDER"
-	for item in userChrome.css userContent.css icon.svg theme configuration LICENSE; do
-		cp -fR "$THEMEDIRECTORY/$item" "$PWD/$THEME_FOLDER/" || { echo "FAIL, couldn't copy to $PWD/$THEME_FOLDER, please check if there's something named 'chrome' or 'chrome/$THEME_FOLDER', that is not a dir."; exit 1; }
-	done
-
-	# The GNOME theme this one is based on is replaced (its imports are removed
-	# below), its files are left alone
-	if [ -d firefox-gnome-theme ]; then
-		echo "Note: replacing the Firefox GNOME theme. Its folder $PWD/firefox-gnome-theme is no longer used and can be removed." >&2
+# Puts the import first in chrome/userChrome.css or userContent.css and drops
+# older imports of this theme or the Firefox GNOME theme
+set_import() {
+	local file="$1" line="$2" rest=""
+	if [ -f "$file" ]; then
+		rest=$(grep -v -e '@import "firefox-kde-theme/' -e '@import "firefox-gnome-theme/' "$file")
 	fi
-
-	# Create single-line user CSS files if non-existent or empty.
-	if [ -s userChrome.css ]; then
-		# Remove older theme imports (this theme and the GNOME theme)
-		_sed -e '/@import "firefox-gnome-theme\//d' -e '/@import "firefox-kde-theme\//d' userChrome.css | _sed '/^\s*$/d' > tmpfile && mv tmpfile userChrome.css
-		echo >> userChrome.css
+	if [ -n "$rest" ]; then
+		printf '%s\n%s\n' "$line" "$rest" > "$file"
 	else
-		echo >> userChrome.css
+		printf '%s\n' "$line" > "$file"
 	fi
-
-	# Import this theme at the beginning of the CSS files.
-	_sed -i "1s/^/@import \"${THEME_FOLDER}\/userChrome.css\";\n/" userChrome.css
-
-	# Check if the import was set correctly
-	if ! grep -q "$THEME_FOLDER" userChrome.css; then
-		echo "Unable to add the main import in 'userChrome.css', it needs to be set manually." >&2
-	fi
-
-	# Create single-line user content CSS files if non-existent or empty. (userContent)
-	if [ -s userContent.css ]; then
-		# Remove older theme imports (this theme and the GNOME theme)
-		_sed -e '/@import "firefox-gnome-theme\//d' -e '/@import "firefox-kde-theme\//d' userContent.css | _sed '/^\s*$/d' > tmpfile1 && mv tmpfile1 userContent.css
-		echo >> userContent.css
-	else
-		echo >> userContent.css
-	fi
-
-	# Import this theme at the beginning of the CSS files. (userContent)
-	_sed -i "1s/^/@import \"${THEME_FOLDER}\/userContent.css\";\n/" userContent.css
-
-	# Check if the import was set correctly (userContent)
-	if ! grep -q "$THEME_FOLDER" userContent.css; then
-		echo "Unable to add the main import in 'userContent.css', it needs to be set manually." >&2
-	fi
-
-	cd ..
-
-	echo "Set configuration to user.js file" >&2
-
- 	theme_prefs=()
-	while IFS= read -r line; do
-		theme_prefs+=("$line")
-	done < <(grep "user_pref" "chrome/$THEME_FOLDER/configuration/user.js")
-  
-	theme_prefs_unvalued=()
-	while IFS= read -r line; do
-		theme_prefs_unvalued+=("$line")
-	done < <(grep "user_pref" "chrome/$THEME_FOLDER/configuration/user.js" | cut -d'"' -f 2)
-
-	if [ ! -f "user.js" ]; then
-		cp "chrome/$THEME_FOLDER/configuration/user.js" user.js
-	else
-		cp user.js user.js.bak
-		OLDIFS=$IFS
-		IFS='/'
-		for t in "${theme_prefs_unvalued[@]}"; do
-			_sed -i "/$t/d" "user.js"
-		done
-		# Options of the GNOME theme have no effect here
-		_sed -i '/user_pref("gnomeTheme\./d' "user.js"
-		for f in "${theme_prefs[@]}"; do
-			echo "$f" >> "user.js"
-		done
-		IFS=$OLDIFS
-	fi
-	echo "Done." >&2
-	cd ..
 }
 
-PROFILES_FILE="${FIREFOXFOLDER}/profiles.ini"
-if [ ! -f "${PROFILES_FILE}" ]; then
-	>&2 echo "FAIL, please check Firefox installation, unable to find 'profile.ini' at ${FIREFOXFOLDER}."
+# Adds the theme's preferences to the profile's user.js (the old one is kept
+# as user.js.bak) and drops options of the Firefox GNOME theme
+set_prefs() {
+	local user_js="$1/user.js" name
+	if [ -f "$user_js" ]; then
+		cp "$user_js" "$user_js.bak"
+		grep -o 'user_pref("[^"]*"' "$theme_dir/user.js" | cut -d'"' -f2 | while read -r name; do
+			grep -vF "user_pref(\"$name\"" "$user_js" > "$user_js.tmp"; mv "$user_js.tmp" "$user_js"
+		done
+		grep -v 'user_pref("gnomeTheme\.' "$user_js" > "$user_js.tmp"; mv "$user_js.tmp" "$user_js"
+	fi
+	grep '^user_pref' "$theme_dir/user.js" >> "$user_js"
+}
+
+install_into() {
+	local profile="$1" dest="$1/chrome/$theme_folder"
+	mkdir -p "$dest" || return 1
+
+	# Replace the previous copy, keep the user's own stylesheets
+	find "$dest" -mindepth 1 -maxdepth 1 ! -name customChrome.css ! -name customContent.css -exec rm -rf {} +
+	cp -R "$theme_dir"/{userChrome.css,userContent.css,icon.svg,theme,user.js,LICENSE} "$dest/" || return 1
+	[ -n "$version" ] && printf ':root { --kde-theme-version: "%s"; }\n' "$version" > "$dest/theme/version.css"
+
+	set_import "$profile/chrome/userChrome.css" "@import \"$theme_folder/userChrome.css\";"
+	set_import "$profile/chrome/userContent.css" "@import \"$theme_folder/userContent.css\";"
+	set_prefs "$profile"
+
+	[ -d "$profile/chrome/firefox-gnome-theme" ] && echo "  The folder chrome/firefox-gnome-theme is not used any more and can be deleted."
+	echo "Installed into $profile"
+}
+
+if [ -n "$firefox_folder" ]; then
+	folders=("$firefox_folder")
+else
+	folders=("${known_folders[@]}")
+fi
+
+installed=0
+for folder in "${folders[@]}"; do
+	[ -f "$folder/profiles.ini" ] || continue
+	while IFS=$'\t' read -r rel path; do
+		[ -n "$profile_name" ] && [ "$path" != "$profile_name" ] && [ "$(basename "$path")" != "$profile_name" ] && continue
+		if [ "$rel" = 1 ]; then profile="$folder/$path"; else profile="$path"; fi
+		[ -d "$profile" ] || continue
+		install_into "$profile" && installed=$((installed + 1))
+	done < <(profiles_in "$folder/profiles.ini")
+done
+
+if [ "$installed" -eq 0 ]; then
+	echo "No Firefox profile found." >&2
+	[ -n "$firefox_folder" ] && echo "No profiles.ini in $firefox_folder, or no matching profile." >&2
 	exit 1
 fi
-echo "'profiles.ini' found in ${FIREFOXFOLDER}"
-
-PROFILES_PATHS=($(grep -E "^Path=" "${PROFILES_FILE}" | tr -d '\n' | _sed -e 's/\s\+/SPACECHARACTER/g' | _sed 's/Path=/::/g' ))
-PROFILES_PATHS+=::
-
-PROFILES_ARRAY=()
-if [ "${PROFILENAME}" != "" ];
-	then
-		echo "Using ${PROFILENAME} profile"
-		PROFILES_ARRAY+=${PROFILENAME}
-else
-	echo "Finding all available profiles";
-	while [[ "$PROFILES_PATHS" ]]; do
-		PROFILES_ARRAY+=( "${PROFILES_PATHS%%::*}" )
-		PROFILES_PATHS=${PROFILES_PATHS#*::}
-	done
-fi
-
-
-if [ ${#PROFILES_ARRAY[@]} -eq 0 ]; then
-	echo "FAIL, no Firefox profile found in $PROFILES_FILE".;
-
-else
-	for i in "${PROFILES_ARRAY[@]}"
-	do
-		if [[ -n "$i" ]];
-		then
-			echo "Installing theme for $(sed 's/SPACECHARACTER/ /g' <<< $i) profile.";
-			saveProfile "$(sed 's/SPACECHARACTER/ /g' <<< $i)"
-		fi;
-	done
-fi
+echo "Done, restart Firefox."
