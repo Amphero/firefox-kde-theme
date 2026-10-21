@@ -24,7 +24,7 @@
 
 /* Field and buttons centered between the two lines */
 #nav-bar {
-	/* The line under the tab bar, see tabsbar.css */
+	/* The line under the tab bar, see tab-bar.css */
 	border-top: 1px solid var(--kde-toolbar-separator-color) !important;
 	padding: 7.5px var(--kde-toolbar-padding) !important;
 	min-height: calc(var(--kde-field-height) + 15px) !important;

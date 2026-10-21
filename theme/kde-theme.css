@@ -3,17 +3,19 @@
 @import "icons/icons.css";
 @import "colors.css";
 @import "variables.css";
+/* Written by install.sh from the git tag, missing in a plain copy */
+@import "version.css";
 
-@import "parts/toolbox.css";
-@import "parts/tabsbar.css";
-@import "parts/navbar.css";
-@import "parts/urlbar.css";
+@import "parts/toolbars.css";
+@import "parts/tab-bar.css";
+@import "parts/main-toolbar.css";
+@import "parts/location-bar.css";
 @import "parts/buttons.css";
 @import "parts/icons.css";
-@import "parts/popups.css";
+@import "parts/menus.css";
 @import "parts/sidebar.css";
-@import "parts/findbar.css";
-@import "parts/csd.css";
+@import "parts/find-bar.css";
+@import "parts/title-bar.css";
 @import "parts/scrollbars.css";
 
 @namespace xul "http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul";
@@ -21,6 +23,6 @@
 /* Theme name in customize mode */
 #customization-footer::before {
 	background: url(../icon.svg) no-repeat left center / contain;
-	content: "Firefox KDE theme v157.1";
+	content: "Firefox KDE theme " var(--kde-theme-version, "");
 	padding: 9px 9px 9px 40px;
 }
