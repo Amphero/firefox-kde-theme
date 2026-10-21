@@ -1,8 +1,5 @@
-/* Firefox KDE theme: entry point for userChrome.css */
+/* Firefox KDE theme, browser UI */
 @import "theme/kde-theme.css";
 
-/* Import a custom stylesheet
- * Everything you add in your customChrome.css file (it doesn't exist by
- * default) will be included here and preserved between updates.
- * You can apply your own custom styles in that file. */
-@import "customChrome.css"; /**/
+/* Own changes go into customChrome.css next to this file, updates keep it */
+@import "customChrome.css";

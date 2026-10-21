@@ -8,8 +8,6 @@ A userChrome theme that makes Firefox fit into KDE Plasma. I used [Falkon](https
 
 ![Screenshot](screenshot.png)
 
-Based on the [Firefox GNOME theme](https://github.com/rafaelmardojai/firefox-gnome-theme) (install scripts and structure), the look is KDE only.
-
 Colors aren't hardcoded, they come from your KDE color scheme through the Breeze GTK theme, so light/dark and the accent color follow Plasma. Icons are Breeze icons.
 
 Tested with Firefox 156 and 157 (Flatpak) on Plasma 6. It changes a lot of Firefox internals, so if something looks broken, check vanilla Firefox first.
@@ -28,24 +26,25 @@ Tested with Firefox 156 and 157 (Flatpak) on Plasma 6. It changes a lot of Firef
 ```sh
 git clone https://github.com/Amphero/firefox-kde-theme.git
 cd firefox-kde-theme
-./scripts/auto-install.sh
+./scripts/install.sh
 ```
 
-Then restart Firefox. `auto-install.sh` installs into every profile it finds. For a single profile or a custom Firefox folder use `install.sh`:
+Then restart Firefox. Without options the script installs into every profile in the usual Firefox folders (package, Flatpak, Snap, also LibreWolf, Floorp and Waterfox). For one Firefox folder or one profile:
 
 ```sh
-./scripts/install.sh -f ~/.var/app/org.mozilla.firefox/config/mozilla/firefox -p xxxxxxxx.default-release
+./scripts/install.sh -f ~/.var/app/org.mozilla.firefox/config/mozilla/firefox
+./scripts/install.sh -p xxxxxxxx.default-release
 ```
 
-The script copies the theme to `chrome/firefox-kde-theme`, adds the imports to `userChrome.css` / `userContent.css` and the prefs from [`configuration/user.js`](configuration/user.js) to the profile's `user.js` (old one kept as `user.js.bak`). A Firefox GNOME theme install gets replaced.
+The script copies the theme to `chrome/firefox-kde-theme`, adds the imports to `userChrome.css` / `userContent.css` and the prefs from [`user.js`](user.js) to the profile's `user.js` (old one kept as `user.js.bak`). A Firefox GNOME theme install gets replaced.
 
-Manual install: copy the repo to `<profile>/chrome/firefox-kde-theme`, put `@import "firefox-kde-theme/userChrome.css";` into `chrome/userChrome.css` and `@import "firefox-kde-theme/userContent.css";` into `chrome/userContent.css`, and set the prefs from `configuration/user.js`.
+Manual install: copy the repo to `<profile>/chrome/firefox-kde-theme`, put `@import "firefox-kde-theme/userChrome.css";` into `chrome/userChrome.css` and `@import "firefox-kde-theme/userContent.css";` into `chrome/userContent.css`, and set the prefs from `user.js`.
 
 To update, pull and run the script again. To uninstall, delete `chrome/firefox-kde-theme` and the two imports.
 
 ## Preferences
 
-Set by `configuration/user.js`:
+Set by `user.js`:
 
 - `toolkit.legacyUserProfileCustomizations.stylesheets` – needed, otherwise nothing is loaded
 - `svg.context-properties.content.enabled` – colors the icons

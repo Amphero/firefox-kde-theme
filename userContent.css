@@ -1,8 +1,5 @@
-/* Firefox KDE theme: entry point for userContent.css */
+/* Firefox KDE theme, about: pages */
 @import "theme/content.css";
 
-/* Import a custom stylesheet
- * Everything you add in your customContent.css file (it doesn't exist by
- * default) will be included here and preserved between updates.
- * You can apply your own custom styles in that file. */
-@import "customContent.css"; /**/
+/* Own changes go into customContent.css next to this file, updates keep it */
+@import "customContent.css";
