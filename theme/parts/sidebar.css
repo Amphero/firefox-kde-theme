@@ -203,6 +203,8 @@ sidebar-panel-header .options-container,
 .options-container moz-input-search,
 moz-input-search#search-box {
 	--input-text-min-height: 32px !important;
+	/* 159 name */
+	--input-min-height: 32px !important;
 	--input-height: 32px !important;
 	flex: 1 !important;
 	margin: 0 !important;
@@ -224,6 +226,8 @@ moz-input-search#search-box {
 sidebar-panel-header > moz-input-search {
 	box-sizing: border-box !important;
 	--input-text-min-height: 32px !important;
+	/* 159 name */
+	--input-min-height: 32px !important;
 	--input-height: 32px !important;
 	display: block !important;
 	padding: 0 4px 4px !important;
@@ -332,10 +336,46 @@ moz-button.fxview-tab-row-button {
 }
 
 fxview-empty-state,
-.fxview-empty-state {
+.fxview-empty-state,
+moz-card.empty-state-card {
 	background: transparent !important;
 	border: 0 !important;
+	border-radius: 0 !important;
 	box-shadow: none !important;
+}
+
+/* Passwords panel: search row like the other panels, the logins as
+ * framed groups instead of rounded cards. The rows are in megalist-alpha's
+ * shadow tree, so no outer selectors. */
+.first-row:has(> moz-input-search) {
+	box-sizing: border-box !important;
+	gap: 4px !important;
+	padding: 0 4px 4px !important;
+
+	> moz-input-search {
+		--input-text-min-height: var(--kde-field-height) !important;
+		/* 159 name */
+		--input-min-height: var(--kde-field-height) !important;
+		--input-height: var(--kde-field-height) !important;
+		flex: 1 !important;
+		min-width: 0 !important;
+	}
+	> moz-button {
+		--button-size-icon: var(--kde-field-height) !important;
+		--button-min-height: var(--kde-field-height) !important;
+	}
+}
+.second-row:has(#allLogins) {
+	padding: 0 8px 4px !important;
+}
+password-card {
+	background: transparent !important;
+	border: 1px solid var(--kde-frame-color) !important;
+	border-radius: var(--kde-radius) !important;
+	box-shadow: none !important;
+}
+password-card .line-item {
+	border-radius: var(--kde-small-radius) !important;
 }
 
 /* AI chatbot panel (onboarding page) */
