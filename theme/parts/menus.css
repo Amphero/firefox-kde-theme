@@ -152,14 +152,15 @@ panelview > :is(.subviewbutton, button, moz-button):last-of-type:not(.panel-subv
 	padding-block: 0 !important;
 	padding-inline: 8px !important;
 
-	&:not([disabled], [open]):hover,
-	&:focus-visible {
+	/* moz-button entries (159) are push buttons with their own frame */
+	&:not([disabled], [open], moz-button):hover,
+	&:not(moz-button):focus-visible {
 		background-color: rgb(from -moz-buttonactiveface r g b / 0.3) !important;
 		border-color: color-mix(in srgb, rgb(from -moz-buttonactiveface r g b / 1) 85%, -moz-dialogtext) !important;
 		color: var(--kde-menu-fg) !important;
 		outline: none !important;
 	}
-	&:not([disabled]):is(:hover:active, [open], [checked]) {
+	&:not([disabled], moz-button):is(:hover:active, [open], [checked]) {
 		background-color: rgb(from -moz-buttonactiveface r g b / 0.3) !important;
 		border-color: color-mix(in srgb, rgb(from -moz-buttonactiveface r g b / 1) 85%, -moz-dialogtext) !important;
 	}
