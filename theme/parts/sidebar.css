@@ -313,6 +313,14 @@ moz-fieldset.customize-group {
 	padding-inline: 8px !important;
 }
 
+/* Settings link under the customize list: without the panel padding it
+ * sat on the bottom edge and was cut off */
+#manage-settings {
+	border-top: 1px solid var(--kde-frame-color) !important;
+	margin-top: 0 !important;
+	padding-block: 6px !important;
+}
+
 /* History / synced tabs rows */
 a.fxview-tab-row-main {
 	border: 1px solid transparent !important;
