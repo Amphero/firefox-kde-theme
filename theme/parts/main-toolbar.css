@@ -82,14 +82,17 @@
 	}
 }
 
+/* Breeze draws the frame 1px inside the button, so two hovered buttons
+ * next to each other keep a 2px gap */
 #nav-bar .toolbarbutton-1 {
 	> .toolbarbutton-icon,
 	> .toolbarbutton-badge-stack {
-		height: var(--kde-button-size) !important;
-		width: var(--kde-button-size) !important;
-		min-height: var(--kde-button-size) !important;
-		min-width: var(--kde-button-size) !important;
-		padding: calc((var(--kde-button-size) - var(--kde-toolbar-icon-size)) / 2 - 1px) !important;
+		height: calc(var(--kde-button-size) - 2px) !important;
+		width: calc(var(--kde-button-size) - 2px) !important;
+		min-height: calc(var(--kde-button-size) - 2px) !important;
+		min-width: calc(var(--kde-button-size) - 2px) !important;
+		margin: 1px !important;
+		padding: calc((var(--kde-button-size) - var(--kde-toolbar-icon-size)) / 2 - 2px) !important;
 	}
 	> .toolbarbutton-badge-stack {
 		padding: 0 !important;
