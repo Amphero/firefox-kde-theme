@@ -351,4 +351,25 @@
 		outline: 1px solid var(--kde-list-hover-border) !important;
 		outline-offset: -1px !important;
 	}
+
+	/* New tab row like a tab row */
+	#tabs-newtab-button {
+		&:hover {
+			outline: 1px solid var(--kde-list-hover-border) !important;
+			outline-offset: -1px !important;
+		}
+		> .toolbarbutton-text {
+			min-height: 0 !important;
+		}
+	}
+}
+
+/* Line between pinned and other tabs */
+#vertical-pinned-tabs-splitter {
+	background-image: linear-gradient(var(--kde-separator-color), var(--kde-separator-color)) !important;
+	background-position: center !important;
+	background-size: 100% 1px !important;
+}
+#tabbrowser-tabs[expanded] > #vertical-pinned-tabs-splitter {
+	background-image: none !important;
 }
