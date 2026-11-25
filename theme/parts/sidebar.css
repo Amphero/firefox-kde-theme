@@ -9,7 +9,7 @@
 }
 
 /* Launcher */
-#sidebar-main,
+sidebar-main,
 #sidebar-container {
 	background-color: var(--kde-window-bg) !important;
 	color: var(--kde-window-fg) !important;
@@ -20,7 +20,7 @@
 }
 
 /* Flat tool buttons in the launcher and panel header */
-#sidebar-main,
+sidebar-main,
 #sidebar-container,
 sidebar-panel-header,
 .sidebar-panel-heading,
@@ -140,6 +140,10 @@ sidebar-panel-header,
 	outline: 0 !important;
 	width: 1px !important;
 	transition: none !important;
+}
+/* Over the line of #sidebar-container (161) */
+#sidebar-launcher-splitter {
+	margin-inline-start: -1px !important;
 }
 #sidebar-tools-and-extensions-splitter {
 	background: transparent !important;
