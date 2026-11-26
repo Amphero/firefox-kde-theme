@@ -364,6 +364,11 @@
 	}
 }
 
+/* Collapsed sidebar centered */
+:root {
+	--tab-collapsed-scrollbar-extra: 0px !important;
+}
+
 /* Line between pinned and other tabs */
 #vertical-pinned-tabs-splitter {
 	background-image: linear-gradient(var(--kde-separator-color), var(--kde-separator-color)) !important;
