@@ -61,6 +61,22 @@ sidebar-panel-header,
 	--toolbarbutton-background-color-active: var(--kde-checked-bg) !important;
 }
 
+/* Tool buttons at the bottom (sidebar-main's shadow tree): in one row
+ * with vertical tabs, otherwise one column with the settings button below
+ * (as in the Firefox GNOME theme) */
+.tools-and-extensions.actions-list[orientation="horizontal"] {
+	column-gap: 2px !important;
+	flex-grow: 1 !important;
+	justify-content: space-evenly !important;
+	row-gap: 2px !important;
+}
+.buttons-wrapper:has(> .tools-and-extensions[orientation="vertical"]:not([hidden])) {
+	/* As wide as the collapsed vertical tabs */
+	--sidebar-launcher-button-padding-inline: calc((var(--tab-collapsed-width) - var(--button-size-icon)) / 2);
+	flex-direction: column !important;
+	justify-content: flex-end !important;
+}
+
 /* Page area without the rounded card */
 #tabbrowser-tabbox {
 	border-radius: 0 !important;
