@@ -227,29 +227,6 @@
 		color: color-mix(in srgb, var(--kde-window-fg) 85%, transparent) !important;
 	}
 
-	/* Close button: grey cross, red circle on hover (Breeze title bar button) */
-	.tab-close-button {
-		border-radius: 50% !important;
-		height: 20px !important;
-		width: 20px !important;
-		margin-inline: var(--kde-tab-item-spacing) 0 !important;
-		padding: 2px !important;
-		-moz-context-properties: fill, fill-opacity !important;
-		fill: -moz-dialogtext !important;
-		fill-opacity: 0.5 !important;
-		opacity: 1 !important;
-		outline: none !important;
-
-		&:hover {
-			background-color: color-mix(in srgb, var(--kde-negative) 50%, var(--kde-window-bg)) !important;
-			fill: -moz-dialog !important;
-			fill-opacity: 1 !important;
-		}
-		&:hover:active {
-			background-color: color-mix(in srgb, var(--kde-negative) 70%, var(--kde-window-bg)) !important;
-		}
-	}
-
 	/* Tab groups: tabs tinted with the group color. No block padding on the
 	 * overflow count, it makes the tab bar taller. */
 	tab-group {
@@ -338,6 +315,44 @@
 	border: 0 !important;
 	margin-inline: 0 !important;
 	width: 0 !important;
+}
+
+/* Close button: grey cross, red circle on hover like Breeze */
+:is(#tabbrowser-tabs[orient="horizontal"], #tabbrowser-tabs[orient="vertical"][expanded]) .tab-close-button {
+	border-radius: 50% !important;
+	height: 20px !important;
+	width: 20px !important;
+	margin-inline: var(--kde-tab-item-spacing) 0 !important;
+	padding: 2px !important;
+	-moz-context-properties: fill, fill-opacity !important;
+	fill: -moz-dialogtext !important;
+	fill-opacity: 0.5 !important;
+	opacity: 1 !important;
+	outline: none !important;
+
+	&:hover {
+		background-color: color-mix(in srgb, var(--kde-negative) 50%, var(--kde-window-bg)) !important;
+		fill: -moz-dialog !important;
+		fill-opacity: 1 !important;
+	}
+	&:hover:active {
+		background-color: color-mix(in srgb, var(--kde-negative) 70%, var(--kde-window-bg)) !important;
+	}
+}
+
+/* Collapsed sidebar: close button over the icon */
+#tabbrowser-tabs[orient="vertical"]:not([expanded]) .tab-close-button {
+	background-color: var(--kde-window-bg) !important;
+	background-image: none !important;
+	box-shadow: 0 0 0 1px var(--kde-frame-color) !important;
+	fill: var(--kde-window-fg) !important;
+	outline: none !important;
+
+	&:hover {
+		background-color: color-mix(in srgb, var(--kde-negative) 50%, var(--kde-window-bg)) !important;
+		box-shadow: none !important;
+		fill: var(--kde-window-bg) !important;
+	}
 }
 
 /* Vertical tabs: like a list */

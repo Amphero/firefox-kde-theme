@@ -14,7 +14,8 @@
 	/* Tab bar */
 	#tabs-newtab-button, #new-tab-button { list-style-image: var(--kde-icon-new-tab) !important; }
 	#alltabs-button { list-style-image: var(--kde-icon-arrow-down) !important; }
-	.tab-close-button { list-style-image: var(--kde-icon-tab-close) !important; }
+	/* Plain cross like on Breeze tabs */
+	.tab-close-button { list-style-image: var(--kde-icon-close) !important; }
 
 	/* Navigation bar */
 	#back-button { list-style-image: var(--kde-icon-back) !important; }
