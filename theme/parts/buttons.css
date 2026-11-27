@@ -126,6 +126,15 @@ xul|*:not(moz-input-search, moz-input-text) > html|input:not([type="checkbox"], 
 	}
 }
 
+/* Fields of moz-input-text / moz-input-search: accent border, no focus ring */
+html|input#input {
+	outline: none !important;
+
+	&:hover, &:focus {
+		border-color: rgb(from -moz-buttonactiveface r g b / 1) !important;
+	}
+}
+
 checkbox, radio, html|input:is([type="checkbox"], [type="radio"]) {
 	accent-color: rgb(from -moz-buttonactiveface r g b / 1) !important;
 }
