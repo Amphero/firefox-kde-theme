@@ -176,6 +176,8 @@ html:has(> body > :is(sidebar-history, sidebar-syncedtabs, sidebar-customize)) >
 	--card-border-color: transparent !important;
 	--card-box-shadow: none !important;
 	--card-border-radius: 0px !important;
+	/* Date rows in history as plain tree nodes */
+	--card-header-background-color: transparent !important;
 	--sidebar-box-background: transparent !important;
 	--sidebar-box-border: 0 none transparent !important;
 }
@@ -406,7 +408,7 @@ password-card .line-item {
 	border-radius: var(--kde-small-radius) !important;
 }
 
-/* AI chatbot panel (onboarding page) */
+/* Chatbot panel (onboarding page) */
 @-moz-document url-prefix("chrome://browser/content/genai/chat.html") {
 	#multi-stage-message-root {
 		background: var(--kde-window-bg) !important;
@@ -441,6 +443,9 @@ password-card .line-item {
 	}
 	.onboardingContainer :is(h2, .cta-paragraph, .tile-subtitle, p, span, a, label, button) {
 		font-size: 1em !important;
+	}
+	/* Not for buttons, their text stays centered */
+	.onboardingContainer :is(h2, .cta-paragraph, .tile-subtitle, p, span, a, label) {
 		text-align: start !important;
 	}
 	.onboardingContainer .cta-paragraph,
