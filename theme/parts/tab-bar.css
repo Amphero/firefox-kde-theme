@@ -384,6 +384,42 @@
 	--tab-collapsed-scrollbar-extra: 0px !important;
 }
 
+/* Vertical tab groups: label like in the horizontal tab bar, a line in the
+ * group color left of the tabs */
+#tabbrowser-tabs[orient="vertical"] tab-group {
+
+	/* Same grid as the tabs */
+	> :is(.tab-group-label-container, .tabbrowser-tab) {
+		margin-inline-start: 0 !important;
+	}
+	.tab-group-label-container {
+		margin-block-start: 0 !important;
+		padding-block: 3px 2px !important;
+	}
+	.tab-group-label-hover-highlight {
+		border-radius: var(--kde-radius) !important;
+		margin-inline: calc((var(--tab-collapsed-width) - var(--tab-collapsed-background-width)) / 2) !important;
+		padding-inline: 0 !important;
+	}
+	.tab-group-label {
+		--tab-group-label-size: 22px !important;
+		border-radius: var(--kde-radius) !important;
+		color: contrast-color(var(--tab-group-color)) !important;
+		font-weight: normal !important;
+	}
+	/* Collapsed: a tile like the tabs */
+	&:not(#tabbrowser-tabs[expanded] *) .tab-group-label {
+		--tab-group-label-size: var(--tab-collapsed-background-width) !important;
+	}
+	.tab-group-label-container::after {
+		display: none !important;
+	}
+	/* In the gap left of the tabs */
+	.tab-group-line {
+		inset-inline-start: 3px !important;
+	}
+}
+
 /* Line between pinned and other tabs */
 #vertical-pinned-tabs-splitter {
 	background-image: linear-gradient(var(--kde-separator-color), var(--kde-separator-color)) !important;
