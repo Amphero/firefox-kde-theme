@@ -185,6 +185,15 @@ panelview > :is(.subviewbutton, button, moz-button):last-of-type:not(.panel-subv
 	}
 }
 
+/* Two-line entries in the account panel */
+.fxa-cta-button.subviewbutton {
+	padding-block: 4px !important;
+}
+/* Same icon gap as the other menu entries */
+#PanelUI-fxa image:is(.fxa-menu-sync-status-icon, .ctaMenuLogo) {
+	margin-inline-end: 8px !important;
+}
+
 /* Icon column in the app menu so labels line up */
 #appMenu-popup .subviewbutton:not(.subviewbutton-iconic, .subviewbutton-back, .toolbaritem-combined-buttons) > .toolbarbutton-icon {
 	display: flex !important;
