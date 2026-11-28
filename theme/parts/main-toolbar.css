@@ -22,10 +22,9 @@
 	--toolbar-start-end-padding: var(--kde-toolbar-padding) !important;
 }
 
-/* Field and buttons centered between the two lines */
+/* Field and buttons centered, no line to the tab bar */
 #nav-bar {
-	/* The line under the tab bar, see tab-bar.css */
-	border-top: 1px solid var(--kde-toolbar-separator-color) !important;
+	border-top: 0 !important;
 	padding: 7.5px var(--kde-toolbar-padding) !important;
 	min-height: calc(var(--kde-field-height) + 15px) !important;
 }

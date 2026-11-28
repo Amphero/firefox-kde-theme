@@ -27,15 +27,11 @@
 	/* A little room to the window edge */
 	padding: 0 4px !important;
 
-	/* Overlaps the nav bar border by 1px so the selected tab can cover the
-	 * line (a border stays 1 device pixel, a shadow doesn't) */
-	background: linear-gradient(-moz-headerbar, -moz-headerbar) top / 100% calc(100% - 1px) no-repeat !important;
-	margin-bottom: -1px !important;
-	position: relative !important;
-	z-index: 1 !important;
+	/* No line to the navigation bar, the selected tab runs into it */
+	background: -moz-headerbar !important;
 
 	&:-moz-window-inactive {
-		background: linear-gradient(-moz-headerbarinactive, -moz-headerbarinactive) top / 100% calc(100% - 1px) no-repeat !important;
+		background: -moz-headerbarinactive !important;
 		color: -moz-headerbarinactivetext !important;
 	}
 
