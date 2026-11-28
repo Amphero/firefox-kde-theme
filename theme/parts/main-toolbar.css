@@ -40,6 +40,11 @@
 	gap: var(--kde-toolbar-spacing);
 }
 
+/* Sidebar button in line with the collapsed sidebar */
+#nav-bar-customization-target > #sidebar-button:first-child {
+	padding-inline-start: calc((var(--tab-collapsed-width) - var(--tab-collapsed-background-width)) / 2 - 1px - var(--kde-toolbar-padding)) !important;
+}
+
 /* Tool buttons: frame on hover, 30% highlight when pressed,
  * 12.5% text color when checked */
 :is(#nav-bar, #TabsToolbar, #PersonalToolbar, #toolbar-menubar, #widget-overflow-mainView, findbar) .toolbarbutton-1 {
