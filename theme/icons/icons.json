@@ -46,6 +46,7 @@
     "tools": "tools",
     "translate": "translate",
     "tab-group": "view-group",
+    "ungroup": "object-ungroup",
     "user": "user-identity",
     "find-next": "go-down-search",
     "find-previous": "go-up-search",

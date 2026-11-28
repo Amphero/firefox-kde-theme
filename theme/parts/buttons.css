@@ -135,6 +135,19 @@ html|input#input {
 	}
 }
 
+/* Name field in the tab group editor */
+#tab-group-name {
+	border: 1px solid var(--kde-frame-color) !important;
+	border-radius: var(--kde-radius) !important;
+	min-height: var(--kde-field-height) !important;
+	height: var(--kde-field-height) !important;
+	outline: none !important;
+
+	&:hover, &:focus {
+		border-color: rgb(from -moz-buttonactiveface r g b / 1) !important;
+	}
+}
+
 checkbox, radio, html|input:is([type="checkbox"], [type="radio"]) {
 	accent-color: rgb(from -moz-buttonactiveface r g b / 1) !important;
 }

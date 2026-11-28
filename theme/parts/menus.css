@@ -418,6 +418,14 @@ tooltip {
 	#placesContext_show_bookmark\:info > .menu-icon { content: var(--kde-icon-settings) !important; }
 	#context-take-screenshot > .menu-icon { content: var(--kde-icon-screenshot) !important; }
 
+	/* Tab group editor */
+	#tabGroupEditor_addNewTabInGroup { list-style-image: var(--kde-icon-tab-new) !important; }
+	#tabGroupEditor_moveGroupToNewWindow { list-style-image: var(--kde-icon-new-window) !important; }
+	#tabGroupEditor_copyAllLinks { list-style-image: var(--kde-icon-link) !important; }
+	#tabGroupEditor_saveAndCloseGroup { list-style-image: var(--kde-icon-save-file) !important; }
+	#tabGroupEditor_ungroupTabs { list-style-image: var(--kde-icon-ungroup) !important; }
+	#tabGroupEditor_deleteGroup { list-style-image: var(--kde-icon-delete) !important; }
+
 	#context-back { --menuitem-icon: var(--kde-icon-back) !important; }
 	#context-forward { --menuitem-icon: var(--kde-icon-forward) !important; }
 	#context-reload { --menuitem-icon: var(--kde-icon-reload) !important; }
