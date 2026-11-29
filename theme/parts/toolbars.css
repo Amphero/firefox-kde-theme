@@ -19,8 +19,6 @@
 	--link-color-hover: var(--kde-link) !important;
 	--link-color-active: var(--kde-link) !important;
 	--link-color-visited: var(--kde-visited) !important;
-	--focus-outline-color: rgb(from -moz-buttonactiveface r g b / 1) !important;
-	--color-accent-primary: rgb(from -moz-buttonactiveface r g b / 1) !important;
 	--color-accent-primary-hover: color-mix(in srgb, rgb(from -moz-buttonactiveface r g b / 1) 85%, white) !important;
 	--color-accent-primary-active: color-mix(in srgb, rgb(from -moz-buttonactiveface r g b / 1) 85%, black) !important;
 	--toolbarbutton-icon-fill-attention: var(--kde-accent) !important;

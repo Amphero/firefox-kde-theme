@@ -66,7 +66,6 @@
 	--kde-list-selected-fg: var(--kde-selection-fg);
 
 	/* Tabs: inactive ones are darker(120) */
-	--kde-tabbar-bg: var(--kde-window-bg);
 	--kde-tab-inactive-bg: color-mix(in srgb, var(--kde-window-bg) 83.3%, black);
 	--kde-tab-selected-bg: var(--kde-window-bg);
 	--kde-tab-highlight: var(--kde-highlight);
@@ -86,7 +85,6 @@
 	/* Breeze negative/neutral/positive, same in light and dark */
 	--kde-negative: #da4453;
 	--kde-neutral: #f67400;
-	--kde-positive: #27ae60;
 	--kde-link: LinkText;
 	--kde-visited: VisitedText;
 }

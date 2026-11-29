@@ -324,7 +324,6 @@ toolbarseparator.proton-zap::before {
 	> button {
 		background-color: var(--kde-button-bg) !important;
 		border-color: var(--kde-button-frame-color) !important;
-		border-radius: var(--kde-radius) !important;
 		justify-content: center;
 		margin: 0 !important;
 	}
