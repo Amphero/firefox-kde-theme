@@ -97,9 +97,60 @@ def process_svg(path: Path, size: int = 16) -> str:
     svg.set("width", str(size))
     svg.set("height", str(size))
 
+    minify(svg)
+
     data = ET.tostring(svg, encoding="unicode")
     data = re.sub(r">\s+<", "><", data).strip()
     return quote(data.replace('"', "'"), safe=" =:/;'-.,()")
+
+
+def round_numbers(value: str) -> str:
+    """Path data and transforms with at most 3 decimals."""
+    def fmt(m):
+        n = f"{float(m.group()):.3f}".rstrip("0").rstrip(".")
+        return "0" if n in ("-0", "") else n
+    return re.sub(r"-?\d*\.\d{4,}", fmt, value)
+
+
+def minify(svg) -> None:
+    """Drops what Firefox doesn't need: editor data, ids, empty defs and
+    fill values the element inherits anyway."""
+    for parent in list(svg.iter()):
+        for child in list(parent):
+            if not child.tag.startswith(f"{{{SVG_NS}}}") or child.tag == f"{{{SVG_NS}}}metadata":
+                parent.remove(child)
+            elif child.tag == f"{{{SVG_NS}}}defs" and len(child) == 0:
+                parent.remove(child)
+
+    def clean(el, fill):
+        for attr in list(el.attrib):
+            if attr.startswith("{") or attr in ("id", "version"):
+                del el.attrib[attr]
+        style = dict(
+            part.split(":", 1) for part in el.attrib.pop("style", "").split(";") if ":" in part
+        )
+        style = {k.strip(): v.strip() for k, v in style.items()}
+        own = style.get("fill", el.attrib.get("fill", fill))
+        if own == fill:
+            style.pop("fill", None)
+            el.attrib.pop("fill", None)
+        if own == "context-fill":
+            # 1 would cover the context-fill-opacity of the root
+            if style.get("fill-opacity") == "1":
+                del style["fill-opacity"]
+            if el.attrib.get("fill-opacity") == "context-fill-opacity" and el is not svg:
+                del el.attrib["fill-opacity"]
+        if style.get("stroke") == "none":
+            del style["stroke"]
+        if style:
+            el.set("style", ";".join(f"{k}:{v}" for k, v in style.items()))
+        for attr in ("d", "transform", "points"):
+            if attr in el.attrib:
+                el.set(attr, round_numbers(el.attrib[attr]))
+        for child in el:
+            clean(child, own)
+
+    clean(svg, None)
 
 
 def main():
