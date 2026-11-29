@@ -134,8 +134,8 @@
 	#tabbrowser-arrowscrollbox > .tabbrowser-tab:not([hidden]):first-of-type > .tab-stack > .tab-background {
 		border-start-start-radius: var(--kde-radius) !important;
 	}
-	#tabbrowser-arrowscrollbox > .tabbrowser-tab:not([hidden]):not(:has(~ .tabbrowser-tab:not([hidden]))),
-	#tabbrowser-arrowscrollbox > .tabbrowser-tab:not([hidden]):not(:has(~ .tabbrowser-tab:not([hidden]))) > .tab-stack > .tab-background {
+	#tabbrowser-arrowscrollbox > .tabbrowser-tab:nth-last-child(1 of .tabbrowser-tab:not([hidden])),
+	#tabbrowser-arrowscrollbox > .tabbrowser-tab:nth-last-child(1 of .tabbrowser-tab:not([hidden])) > .tab-stack > .tab-background {
 		border-start-end-radius: var(--kde-radius) !important;
 	}
 
@@ -147,8 +147,8 @@
 	#pinned-tabs-container > .tabbrowser-tab:not([hidden]):first-of-type > .tab-stack > .tab-background {
 		border-start-start-radius: var(--kde-radius) !important;
 	}
-	#pinned-tabs-container > .tabbrowser-tab:not([hidden]):not(:has(~ .tabbrowser-tab:not([hidden]))),
-	#pinned-tabs-container > .tabbrowser-tab:not([hidden]):not(:has(~ .tabbrowser-tab:not([hidden]))) > .tab-stack > .tab-background {
+	#pinned-tabs-container > .tabbrowser-tab:nth-last-child(1 of .tabbrowser-tab:not([hidden])),
+	#pinned-tabs-container > .tabbrowser-tab:nth-last-child(1 of .tabbrowser-tab:not([hidden])) > .tab-stack > .tab-background {
 		border-start-end-radius: var(--kde-radius) !important;
 	}
 
@@ -165,7 +165,7 @@
 		border-start-end-radius: var(--kde-radius) !important;
 		margin-inline-end: 2px !important;
 	}
-	tab-group:not([collapsed]) > .tabbrowser-tab:not([hidden]):not(:has(~ .tabbrowser-tab:not([hidden]))) {
+	tab-group:not([collapsed]) > .tabbrowser-tab:nth-last-child(1 of .tabbrowser-tab:not([hidden])) {
 		margin-inline-end: 2px !important;
 
 		&,

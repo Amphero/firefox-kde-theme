@@ -128,6 +128,6 @@
 menupopup span.accesskey,
 panel span.accesskey,
 findbar span.accesskey,
-:root:not(:has(#toolbar-menubar[autohide="true"]:not([inactive]))) #main-menubar span.accesskey {
+#toolbar-menubar:not([autohide="true"]:not([inactive])) #main-menubar span.accesskey {
 	text-decoration: none !important;
 }
