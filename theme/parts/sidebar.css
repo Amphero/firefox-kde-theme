@@ -224,8 +224,6 @@ sidebar-panel-header .options-container,
 #sidebar-search-container moz-input-search,
 .options-container moz-input-search,
 moz-input-search#search-box {
-	--input-text-min-height: 32px !important;
-	/* 159 name */
 	--input-min-height: 32px !important;
 	--input-height: 32px !important;
 	flex: 1 !important;
@@ -247,8 +245,6 @@ moz-input-search#search-box {
 /* Synced tabs: field without a search row */
 sidebar-panel-header > moz-input-search {
 	box-sizing: border-box !important;
-	--input-text-min-height: 32px !important;
-	/* 159 name */
 	--input-min-height: 32px !important;
 	--input-height: 32px !important;
 	display: block !important;
@@ -383,8 +379,6 @@ moz-card.empty-state-card {
 	padding: 0 4px 4px !important;
 
 	> moz-input-search {
-		--input-text-min-height: var(--kde-field-height) !important;
-		/* 159 name */
 		--input-min-height: var(--kde-field-height) !important;
 		--input-height: var(--kde-field-height) !important;
 		flex: 1 !important;

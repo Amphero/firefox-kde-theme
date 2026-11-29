@@ -30,8 +30,6 @@
 	--urlbarview-separator-color: var(--kde-frame-color) !important;
 	--urlbarview-row-min-height: 30px !important;
 	--urlbarview-row-padding-block: 3px !important;
-	--urlbarView-row-gutter: 1px !important;
-	/* 159 name */
 	--urlbarview-row-gutter: 1px !important;
 	--urlbarview-action-button-background-color: transparent !important;
 	--urlbarview-action-button-background-color-hover: var(--kde-hover-bg) !important;
@@ -66,9 +64,6 @@
 	--urlbar-input-growth-open-inline: 0px !important;
 	--urlbar-input-growth-open-block: 0px !important;
 	/* set on :root by Firefox, with the 8px overhang */
-	--urlbarView-joint-background-outset-inline: var(--urlbar-background-overhang-open) !important;
-	--urlbarView-joint-background-outset-block: calc(var(--urlbar-background-overhang-open) + var(--urlbarView-margin-block)) !important;
-	/* 159 names */
 	--urlbarview-joint-background-outset-inline: var(--urlbar-background-overhang-open) !important;
 	--urlbarview-joint-background-outset-block: var(--urlbar-background-overhang-open) !important;
 	color: var(--kde-view-fg) !important;
@@ -157,9 +152,7 @@
 	/* 159 puts a gap between field and results */
 	padding-block-start: 0 !important;
 }
-.urlbarView-body-inner,
 .urlbarView > .urlbarView-results {
-	/* 158 has no body-inner, the results come right after the background */
 	border-top: 1px solid var(--kde-frame-color) !important;
 }
 .urlbarView-results {
