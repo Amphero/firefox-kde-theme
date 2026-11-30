@@ -36,7 +36,7 @@
 	#print-button { list-style-image: var(--kde-icon-print) !important; }
 	#fullscreen-button { list-style-image: var(--kde-icon-fullscreen) !important; }
 	#history-panelmenu { list-style-image: var(--kde-icon-history) !important; }
-	#fire-button { list-style-image: var(--kde-icon-clear-history) !important; }
+	:is(#fire-button, #reset-pbm-toolbar-button) { list-style-image: var(--kde-icon-clear-history) !important; }
 	#preferences-button { list-style-image: var(--kde-icon-settings) !important; }
 	#cut-button { list-style-image: var(--kde-icon-cut) !important; }
 	#copy-button { list-style-image: var(--kde-icon-copy) !important; }
@@ -124,7 +124,7 @@
 	#nav-bar #print-button { list-style-image: var(--kde-icon-print-22) !important; }
 	#nav-bar #fullscreen-button { list-style-image: var(--kde-icon-fullscreen-22) !important; }
 	#nav-bar #history-panelmenu { list-style-image: var(--kde-icon-history-22) !important; }
-	#nav-bar #fire-button { list-style-image: var(--kde-icon-clear-history-22) !important; }
+	#nav-bar :is(#fire-button, #reset-pbm-toolbar-button) { list-style-image: var(--kde-icon-clear-history-22) !important; }
 	#nav-bar #preferences-button { list-style-image: var(--kde-icon-settings-22) !important; }
 	#nav-bar #cut-button { list-style-image: var(--kde-icon-cut-22) !important; }
 	#nav-bar #copy-button { list-style-image: var(--kde-icon-copy-22) !important; }

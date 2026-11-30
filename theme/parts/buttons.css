@@ -154,8 +154,17 @@ checkbox, radio, html|input:is([type="checkbox"], [type="radio"]) {
 
 /* KDE button order: OK before Cancel */
 .popup-notification-button-container > .popup-notification-primary-button,
-moz-button-group > moz-button[type~="primary"] {
+moz-button-group > moz-button[type~="primary"],
+moz-button-group > moz-button[type~="destructive"],
+#reset-pbm-panel-confirm-button {
 	order: -1 !important;
+}
+/* Gap after the reordering (fire button panel) */
+moz-button-group > moz-button[type~="destructive"] {
+	margin-inline-start: 0 !important;
+}
+moz-button-group:has(> moz-button[type~="destructive"]) > :first-child:not([type~="destructive"]) {
+	margin-inline-start: var(--space-small) !important;
 }
 .dialog-button-box > button[dlgtype="accept"] {
 	order: 1 !important;
